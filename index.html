@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Invitación</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ff0080, #ff8c00, #40e0d0);
+      background-size: 400% 400%;
+      animation: gradientBG 10s ease infinite;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      text-align: center;
+      padding-top: 100px;
+      color: white;
+    }
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+    h1 {
+      font-size: 3em;
+      text-shadow: 2px 2px 8px black;
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+    h2 {
+      font-size: 2em;
+      margin-top: 20px;
+      color: yellow;
+      text-shadow: 2px 2px 5px black;
+    }
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background-color: white;
+      top: -10px;
+      animation: fall 5s linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translateY(100vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎉 Chinga tu madre si no vas 🎉</h1>
+  <h2>📅 30 de agosto del 2025 📅</h2>
+
+  <script>
+    // Genera confeti
+    for (let i = 0; i < 100; i++) {
+      let confetti = document.createElement("div");
+      confetti.className = "confetti";
+      confetti.style.left = Math.random() * 100 + "vw";
+      confetti.style.backgroundColor = 
+        "hsl(" + Math.random() * 360 + ", 100%, 50%)";
+      confetti.style.animationDuration = (2 + Math.random() * 3) + "s";
+      document.body.appendChild(confetti);
+    }
+  </script>
+</body>
+</html>
